@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Identity Code</title>
+</head>
+
+<body>
+
+    <h1>Personal Identity Code</h1>
+    <h3>Created by Shokooh Mohammadi</h3>
+
+    <h2>1. Personal Identity Code Validation</h2>
+
+    <input type="text" id="checkInput" placeholder="Enter your ID">
+    <button id="checkID">Check ID</button>
+
+    <p id="result"></p>
+    <p id="gender"></p>
+    <p id="age"></p>
+
+    <hr>
+
+    <h2>2. Personal Identity Code Generation</h2>
+
+    <label>Birthday (DD/MM/YYYY):</label>
+    <input type="text" id="birthday" placeholder="13/10/1952">
+
+    <br><br>
+
+    <label>Gender:</label>
+    <select id="genderInput">
+        <option value="">Select Gender</option>
+        <option value="F">Female</option>
+        <option value="M">Male</option>
+    </select>
+
+    <br><br>
+
+    <label>Century:</label>
+    <select id="centuryInput">
+        <option value="">Select Century</option>
+        <option value="+">1800-1899 (+)</option>
+        <option value="-">1900-1999 (-)</option>
+        <option value="A">2000-2099 (A)</option>
+    </select>
+
+    <br><br>
+
+    <button id="generateID">Generate ID</button>
+
+    <p id="generateResult"></p>
+
+    <input type="text" id="generatedResult"
+           placeholder="Your personal ID" readonly>
+
+
+    <script>
+
+        let charSource = "0123456789ABCDEFHJKLMNPRSTUVWXY";
+
+
+        // Function to check date
+
+        function checkDate(day, month, fullYear) {
+
+            let maxDay = 31;
+
+            if (month === 4 || month === 6 ||
+                month === 9 || month === 11) {
+
+                maxDay = 30;
+            }
+
+            else if (month === 2) {
+
+                if ((fullYear % 4 === 0 &&
+                    fullYear % 100 !== 0) ||
+                    fullYear % 400 === 0) {
+
+                    maxDay = 29;
+                }
+
+                else {
+                    maxDay = 28;
+                }
+            }
+
+            if (month >= 1 && month <= 12 &&
+                day >= 1 && day <= maxDay) {
+
+                return true;
+            }
+
+            else {
+                return false;
+            }
+        }
+
+
+        // Function to create Check Character
+
+        function createID(initialPart) {
+
+            if (initialPart.length !== 10) {
+                return "";
+            }
+
+            let century = initialPart[6];
+
+            let digitID = initialPart.slice(0, 6) +
+                          initialPart.slice(7, 10);
+
+            let numbers = "0123456789";
+
+            for (let i = 0; i < digitID.length; i++) {
+
+                if (!numbers.includes(digitID[i])) {
+                    return "";
+                }
+            }
+
+            let birthdate = Number(initialPart.slice(0, 6));
+
+            let year = birthdate % 100;
+            let month = Math.floor(birthdate / 100) % 100;
+            let day = Math.floor(birthdate / 10000);
+
+            let fullYear;
+
+            if (century === "+") {
+                fullYear = 1800 + year;
+            }
+
+            else if (century === "-") {
+                fullYear = 1900 + year;
+            }
+
+            else if (century === "A") {
+                fullYear = 2000 + year;
+            }
+
+            else {
+                return "";
+            }
+
+            if (!checkDate(day, month, fullYear)) {
+                return "";
+            }
+
+            let individualNumber =
+                Number(initialPart.slice(7, 10));
+
+            if (individualNumber < 2 ||
+                individualNumber > 899) {
+
+                return "";
+            }
+
+            let remainNum = Number(digitID) % 31;
+
+            let checkChar = charSource[remainNum];
+
+            return checkChar;
+        }
+
+
+
+        // Personal Identity Code Validation
+
+        document.getElementById("checkID").onclick = function() {
+
+            let id = document.getElementById("checkInput")
+                .value.trim().toUpperCase();
+
+            document.getElementById("result").textContent = "";
+            document.getElementById("gender").textContent = "";
+            document.getElementById("age").textContent = "";
+
+            let lastChar = id.charAt(id.length - 1);
+            let century = id[6];
+
+            let digitID = id.slice(0, 6) +
+                          id.slice(7, 10);
+
+            let genderNum = Number(id.slice(7, 10));
+
+            let numbers = "0123456789";
+
+            if (id.length !== 11) {
+
+                document.getElementById("result").textContent =
+                    "Invalid: ID must contain 11 characters";
+
+            }
+
+            else if (century !== "-" &&
+                     century !== "+" &&
+                     century !== "A") {
+
+                document.getElementById("result").textContent =
+                    "Invalid: Wrong century";
+
+            }
+
+            else if (!charSource.includes(lastChar)) {
+
+                document.getElementById("result").textContent =
+                    "Invalid: Wrong Check Character";
+
+            }
+
+            else {
+
+                let validNumbers = true;
+
+                for (let i = 0; i < digitID.length; i++) {
+
+                    if (!numbers.includes(digitID[i])) {
+                        validNumbers = false;
+                    }
+                }
+
+                if (!validNumbers) {
+
+                    document.getElementById("result").textContent =
+                        "Invalid: Numbers are incorrect";
+
+                }
+
+                else if (genderNum < 2 || genderNum > 899) {
+
+                    document.getElementById("result").textContent =
+                        "Invalid: Individual Number is incorrect";
+
+                }
+
+                else {
+
+                    let remainNum = Number(digitID) % 31;
+
+                    let checkChar = charSource[remainNum];
+
+                    if (checkChar !== lastChar) {
+
+                        document.getElementById("result").textContent =
+                            "Invalid: Check Character is incorrect";
+
+                    }
+
+                    else {
+
+                        let birthdate = Number(id.slice(0, 6));
+
+                        let year = birthdate % 100;
+
+                        let month = Math.floor(birthdate / 100) % 100;
+
+                        let day = Math.floor(birthdate / 10000);
+
+                        let fullYear;
+
+                        if (century === "+") {
+                            fullYear = 1800 + year;
+                        }
+
+                        else if (century === "-") {
+                            fullYear = 1900 + year;
+                        }
+
+                        else {
+                            fullYear = 2000 + year;
+                        }
+
+                        if (!checkDate(day, month, fullYear)) {
+
+                            if (day > 31) {
+
+                                document.getElementById("result").textContent =
+                                    "Invalid: Day is wrong";
+
+                            }
+
+                            else {
+
+                                document.getElementById("result").textContent =
+                                    "Invalid: Day or month is incorrect";
+
+                            }
+
+                        }
+
+                        else {
+
+                            document.getElementById("result").textContent =
+                                "Valid";
+
+                            // Gender calculation
+
+                            if (genderNum % 2 === 0) {
+
+                                document.getElementById("gender").textContent =
+                                    "Gender: Female";
+
+                            }
+
+                            else {
+
+                                document.getElementById("gender").textContent =
+                                    "Gender: Male";
+
+                            }
+
+
+                            // Age calculation
+
+                            let birthDate = new Date(
+                                fullYear, month - 1, day
+                            );
+
+                            let today = new Date();
+
+                            let age = today.getFullYear() -
+                                      birthDate.getFullYear();
+
+                            let ageMonths = today.getMonth() -
+                                            birthDate.getMonth();
+
+                            let ageDays = today.getDate() -
+                                          birthDate.getDate();
+
+                            if (ageDays < 0) {
+
+                                let previousMonthDays =
+                                    new Date(
+                                        today.getFullYear(),
+                                        today.getMonth(),
+                                        0
+                                    ).getDate();
+
+                                ageDays = ageDays + previousMonthDays;
+
+                                ageMonths = ageMonths - 1;
+                            }
+
+                            if (ageMonths < 0) {
+
+                                ageMonths = ageMonths + 12;
+
+                                age = age - 1;
+                            }
+
+                            document.getElementById("age").textContent =
+                                "Age: " + age +
+                                " years, " +
+                                ageMonths + " months, " +
+                                ageDays + " days";
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        };
+
+
+
+        // Personal Identity Code Generation
+
+        document.getElementById("generateID").onclick = function() {
+
+            let birthday = document.getElementById("birthday")
+                .value.trim();
+
+            let gender = document.getElementById("genderInput").value;
+
+            let century = document.getElementById("centuryInput").value;
+
+            document.getElementById("generatedResult").value = "";
+
+            document.getElementById("generateResult").textContent = "";
+
+
+            // Check birthday format
+
+            let birthdayParts = birthday.split("/");
+
+            if (birthdayParts.length !== 3 ||
+                birthdayParts[0].length !== 2 ||
+                birthdayParts[1].length !== 2 ||
+                birthdayParts[2].length !== 4) {
+
+                document.getElementById("generateResult").textContent =
+                    "Enter birthday as DD/MM/YYYY";
+
+                return;
+            }
+
+
+            let day = Number(birthdayParts[0]);
+
+            let month = Number(birthdayParts[1]);
+
+            let fullYear = Number(birthdayParts[2]);
+
+
+            if (isNaN(day) || isNaN(month) || isNaN(fullYear)) {
+
+                document.getElementById("generateResult").textContent =
+                    "Birthday must contain numbers";
+
+                return;
+            }
+
+
+            if (!checkDate(day, month, fullYear)) {
+
+                document.getElementById("generateResult").textContent =
+                    "Invalid birthday";
+
+                return;
+            }
+
+
+            // Check gender
+
+            if (gender !== "F" && gender !== "M") {
+
+                document.getElementById("generateResult").textContent =
+                    "Please select gender";
+
+                return;
+            }
+
+
+            // Check century
+
+            let correctCentury;
+
+            if (fullYear >= 1800 && fullYear <= 1899) {
+
+                correctCentury = "+";
+
+            }
+
+            else if (fullYear >= 1900 && fullYear <= 1999) {
+
+                correctCentury = "-";
+
+            }
+
+            else if (fullYear >= 2000 && fullYear <= 2099) {
+
+                correctCentury = "A";
+
+            }
+
+            else {
+
+                document.getElementById("generateResult").textContent =
+                    "Year is outside the supported range";
+
+                return;
+            }
+
+
+            if (century !== correctCentury) {
+
+                document.getElementById("generateResult").textContent =
+                    "Wrong century selection";
+
+                return;
+            }
+
+
+            // Create individual number
+
+            let year = fullYear % 100;
+
+            let startNumber;
+
+            if (gender === "F") {
+
+                startNumber = 2;
+
+            }
+
+            else {
+
+                startNumber = 3;
+
+            }
+
+
+            let genderNum = startNumber +
+                2 * Math.floor(Math.random() * 449);
+
+            let individualNumber =
+                String(genderNum).padStart(3, "0");
+
+
+            // Create initial part
+
+            let initialPart =
+                birthdayParts[0] +
+                birthdayParts[1] +
+                String(year).padStart(2, "0") +
+                century +
+                individualNumber;
+
+
+            // Get Check Character
+
+            let checkChar = createID(initialPart);
+
+
+            if (checkChar !== "") {
+
+                let finalID = initialPart + checkChar;
+
+                document.getElementById("generatedResult").value =
+                    finalID;
+
+                document.getElementById("generateResult").textContent =
+                    "ID generated successfully";
+
+            }
+
+            else {
+
+                document.getElementById("generateResult").textContent =
+                    "Could not generate ID";
+
+            }
+
+        };
+
+    </script>
+
+</body>
+</html>
