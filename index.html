@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -11,10 +12,11 @@
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
+
       <h1>Shokooh Mohammadi Haji</h1>
-      <p >Industrial Information Technology Student</p>
+      <p>Industrial Information Technology Student</p>
       
-      <section id ="about">
+      <section id="about">
         <h2>About me</h2>
         <div>
           <p>
@@ -26,7 +28,7 @@
         </div>
       </section>
 
-      <section id ="skills">
+      <section id="skills">
         <h2>My skills</h2>
         <p>
             I am currently developing my skills in web development, Python programming,
@@ -35,7 +37,7 @@
         </p>
       </section>
 
-      <section id ="projects">
+      <section id="projects">
         <h2>My projects</h2>
         <div>
         <p>
@@ -44,11 +46,12 @@
         </p>
         </div>
         <div>
-          <a href= "python.html">Python Projects</a> 
-          <a href= "unity.html">Unity Projects</a> 
+          <a href="python.html">Python Projects</a> 
+          <a href="unity.html">Unity Projects</a> 
         </div>
       </section>
-      <section id ="contact">
+
+      <section id="contact">
         <h2>Contact me</h2>
         <p>
           you can connect me via GitHub, Linkedin, and Email below:
@@ -59,10 +62,33 @@
 
         <a href="mailto:Shokooh.mohammadi@gmail.com">Email</a>
       </section>
+
       <footer>
         <p>
           2026 Sokooh Mohammadi Haji
         </p>
       </footer>
+
+      <script>
+        // Welcome message
+        alert("Welcome to my portfolio!");
+
+        // Get the current year
+        let currentYear = new Date().getFullYear();
+
+        console.log("Current year: " + currentYear);
+
+        // Select all navigation links
+        let menuLinks = document.querySelectorAll("nav a");
+
+        // Add click event to navigation links
+        menuLinks.forEach(function(link) {
+            link.addEventListener("click", function() {
+                console.log("You clicked: " + link.textContent);
+            });
+        });
+
+      </script>
+
   </body>
 </html>
